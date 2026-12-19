@@ -1,17 +1,28 @@
-# React + Vite
+# Abdullah · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Md. Zillur Rahman (Abdullah)**, brand & motion designer from Pabna, Bangladesh, who also builds web apps.
 
-Currently, two official plugins are available:
+**Live:** https://coder-naj.github.io/My-portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
+- Hero, about, services, tools, experience and contact sections
+- Projects: THREE / threshop.com, Guru, PhysiStep, Futuristic CV, Weather App, Movie Explorer, each with details and links
+- Accent colour switcher, optional sound effects, smooth scrolling (Lenis) and GSAP animations
+- Contact form opens the visitor's email app (no backend, nothing stored)
 
-## React Compiler
+## Edit the content
+All text lives in [`src/data/portfolioData.js`](src/data/portfolioData.js): profile, projects, services, skills and experience.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
+```bash
+npm ci
+npm run dev      # http://localhost:5173/My-portfolio/
+npm run build    # production build in dist/
+npm run lint
+```
 
-## Expanding the ESLint configuration
+## Deploy
+Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# My-portfolio
+## Tech
+React 19, Vite, Tailwind CSS 4, GSAP, Lenis.

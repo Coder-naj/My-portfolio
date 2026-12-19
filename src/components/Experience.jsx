@@ -4,7 +4,7 @@ export const Experience = ({ experience }) => {
       <p className="section-label">Timeline — 006</p>
       <h2 className="display-lg">Experience</h2>
       <p className="text-mute max-w-[42ch] mb-8">
-        A track record of shipping production software and scaling systems.
+        Design, my own products, and earlier work in the pharmaceutical industry.
       </p>
 
       <div className="timeline">

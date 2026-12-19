@@ -282,8 +282,9 @@ body[data-theme="gold"] .nav-cta-btn, body:not([data-theme]) .nav-cta-btn { colo
   position: relative;
   z-index: 2;
   margin: 0;
-  max-width: 64%;
-  font-size: clamp(3.4rem, 12.6vw, 13rem);
+  max-width: 100%;
+  width: fit-content;
+  font-size: clamp(3.2rem, 10.5vw, 11rem);
   text-transform: uppercase;
   background: linear-gradient(180deg, #ffffff 30%, #b9b4d6 100%);
   -webkit-background-clip: text;
@@ -303,9 +304,20 @@ body[data-theme="gold"] .nav-cta-btn, body:not([data-theme]) .nav-cta-btn { colo
   width: clamp(240px, 32vw, 520px);
   margin: 0;
 }
+.hero__intro { position: relative; z-index: 2; max-width: min(100%, 62rem); }
+.hero__role {
+  margin: 0.9rem 0 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.05rem, 2.1vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--accent-color);
+  max-width: 28ch;
+}
+.hero__tagline { margin: 0.6rem 0 0; max-width: 46ch; font-size: clamp(0.92rem, 1.2vw, 1.05rem); line-height: 1.55; color: var(--text-mute); }
 .hero__portrait img {
   display: block;
-  width: 100%;
+  width: 70%;
   height: auto;
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 22%);
   -webkit-mask-composite: source-in;
@@ -366,6 +378,7 @@ body:not([data-theme]) .hero-action-link:not(.hero-action-link--secondary) { col
 .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
 .filter-pill { padding: 0.45rem 1.1rem; border-radius: 9999px; font-size: 0.8rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); color: var(--text-mute); transition: all 0.2s ease; }
 .filter-pill.is-active, .filter-pill:hover { background: var(--text-bone); color: var(--bg-ink); font-weight: 600; }
+.project-item:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; border-radius: 6px; }
 .project-item { border-top: 1px solid var(--border-subtle); padding: 2.25rem 0; display: grid; grid-template-columns: 80px 2fr 1.5fr auto; align-items: center; gap: 2rem; cursor: pointer; transition: padding 0.3s ease, border-color 0.3s ease; }
 .project-item:hover { padding-left: 1rem; padding-right: 1rem; border-color: var(--accent-color); }
 .project-item__title { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; }
@@ -480,3 +493,50 @@ body:not([data-theme]) .hero-action-link:not(.hero-action-link--secondary) { col
   .hero__name { animation: none; }
   .marquee__track { animation-duration: 90s; }
 }
+
+/* Case study: role, highlights, links */
+.case-study__role { margin: -0.5rem 0 1.25rem; font-size: 0.9rem; color: var(--text-mute); }
+.case-study__highlights { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.case-study__highlights li { font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--accent-color); color: var(--text-bone); }
+.case-study__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+.case-study__link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.22); color: var(--text-bone); }
+.case-study__link:first-child { background: var(--accent-color); border-color: var(--accent-color); color: #0b0b10; }
+.case-study__link:hover { filter: brightness(1.1); }
+.case-study__link:focus-visible, .modal-close-btn:focus-visible, .filter-pill:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.contact-form__note { margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--text-mute); }
+@media (max-width: 640px) {
+  .case-study-modal__dialog { padding: 2.25rem 1.25rem 1.5rem; }
+}
+.case-study__title { margin: 0.4rem 0 0.6rem; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.15; color: var(--accent-color); }
+.case-study__role { margin: 0 0 1.25rem; }
+.case-study__desc { margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.65; color: var(--text-bone); }
+.case-study__box { margin: 1.5rem 0; padding: 1rem 1.1rem; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+.case-study__block { margin: 1.5rem 0; }
+.case-study__h { margin: 0 0 0.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-bone); }
+.case-study__muted { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-mute); }
+.case-study__tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.5rem; }
+.case-study__tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text-mute); }
+
+/* Small utility set used by the components. Tailwind's Vite plugin is not
+   enabled in vite.config.js, so these classes were previously unstyled. */
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-1 { gap: 0.35rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-8 { margin-bottom: 2rem; }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.075rem; }
+.leading-relaxed { line-height: 1.65; }
+.font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+.font-bold { font-weight: 700; }
+.max-w-xl { max-width: 36rem; }
+.max-w-\[42ch\] { max-width: 42ch; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.rounded { border-radius: 0.25rem; }
+.bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }

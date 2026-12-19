@@ -2,12 +2,19 @@ import { useState } from "react";
 import { CaseStudyModal } from "./CaseStudyModal";
 import { useAudio } from "../context/SoundContext";
 
-export const Projects = ({ projects }) => {
+const DEFAULT_FILTERS = [{ key: "all", label: "All work" }];
+
+export const Projects = ({ projects, filters = DEFAULT_FILTERS }) => {
   const [filter, setFilter] = useState("all");
   const [activeProject, setActiveProject] = useState(null);
   const { playSynth } = useAudio();
 
   const filtered = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+
+  const open = (p) => {
+    setActiveProject(p);
+    playSynth(900, "sine", 0.06);
+  };
 
   return (
     <section className="work" id="work" data-section-title="WORK">
@@ -17,20 +24,16 @@ export const Projects = ({ projects }) => {
           <h2 className="display-lg">Projects</h2>
         </div>
         <p className="meta-tiny text-mute max-w-[24ch] text-right hidden sm:block">
-          Click any row to open the complete Case Study breakdown.
+          Open any project for details and links.
         </p>
       </div>
 
-      <div className="filter-bar" role="tablist">
-        {[
-          { key: "all", label: "All Work" },
-          { key: "fullstack", label: "Full-Stack" },
-          { key: "cloud", label: "Cloud & DevOps" },
-          { key: "creative", label: "Creative / UI" }
-        ].map((tab) => (
+      <div className="filter-bar" role="group" aria-label="Filter projects">
+        {filters.map((tab) => (
           <button
             key={tab.key}
             type="button"
+            aria-pressed={filter === tab.key}
             className={`filter-pill ${filter === tab.key ? "is-active" : ""}`}
             onClick={() => {
               setFilter(tab.key);
@@ -47,9 +50,16 @@ export const Projects = ({ projects }) => {
           <li
             key={p.id}
             className="project-item"
-            onClick={() => {
-              setActiveProject(p);
-              playSynth(900, "sine", 0.06);
+            role="button"
+            tabIndex={0}
+            aria-haspopup="dialog"
+            aria-label={`${p.title}: ${p.summary}`}
+            onClick={() => open(p)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                open(p);
+              }
             }}
             data-cursor="VIEW"
           >

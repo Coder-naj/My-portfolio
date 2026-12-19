@@ -30,15 +30,16 @@ export function Hero({ profile }) {
   const { play } = useSound();
   const {
     name,
+    fullName,
+    tagline,
     image,
     availability = "Available for new projects",
     location,
-    coordinates,
     timezone,
     role,
     currently = role, // string OR { role, company, url }; falls back to profile.role
   } = profile;
-  const place = [location, coordinates].filter(Boolean);
+  const place = [location].filter(Boolean);
 
   const { time, offset } = useClock(timezone);
   const now = typeof currently === "string" ? { role: currently } : currently || {};
@@ -66,16 +67,14 @@ export function Hero({ profile }) {
       </div>
 
       <div className="hero__stage">
-        <h1 className="hero__name display-xl">{name}</h1>
+        <div className="hero__intro">
+          <h1 className="hero__name display-xl">{name}</h1>
+          <p className="hero__role">{role}</p>
+          {tagline && <p className="hero__tagline">{tagline}</p>}
+        </div>
         {image && (
           <figure className="hero__portrait">
-            <img src={image} alt={`Portrait of ${name}`} 
-             style={{ 
-                   width: "70%", 
-                   height: "auto", 
-                   objectFit: "contain", 
-                  display: "block" 
-                  }}  />
+            <img src={image} alt={`Portrait of ${fullName || name}`} />
           </figure>
         )}
       </div>

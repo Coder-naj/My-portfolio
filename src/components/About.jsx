@@ -26,18 +26,21 @@ export const About = ({ profile }) => {
       <div className="about-spread__media" data-cursor="ME">
         <img
           src="./2.png"
-          alt="Profile Portrait"
+          alt={`Portrait of ${profile.fullName || profile.name}`}
           loading="lazy"
         />
       </div>
       <div className="about-spread__copy">
         <p className="section-label">Profile — 002</p>
-        <h2 className="display-lg">Engineering with intent. Designed for performance.</h2>
+        <h2 className="display-lg">Designer first. Builder too.</h2>
         <p className="text-mute text-lg leading-relaxed mt-4">
-          I am a full-stack engineer and digital craftsman with a passion for designing scalable software, clean APIs, and elegant user-facing interactions.
+          I’m {profile.fullName} ({profile.name}), a brand and motion designer from {profile.location}. I design logos and brand identities, animate them, and make 3D visuals. I use AI tools to explore ideas quickly, then finish every design by hand in Illustrator, Photoshop, After Effects and Blender.
         </p>
         <p className="text-mute text-lg leading-relaxed mt-4">
-          With solid expertise across cloud architectures, automated DevOps pipelines, and interactive interfaces, I translate complex challenges into frictionless production systems.
+          In 2026 I started building the web apps my own projects needed: threshop.com for my handmade-crafts brand THREE, and Guru, a study planner for SSC &amp; HSC students. I design and direct them and build them with AI-assisted development, so they come out in Bangla and English, work well on phones and, where it helps, keep working offline.
+        </p>
+        <p className="text-mute text-lg leading-relaxed mt-4">
+          I also studied pharmacy (B.Pharm, M.Pharm) and worked in sales at Sanofi and Nestlé Bangladesh.
         </p>
 
         <div className="about-spread__stats mt-8">

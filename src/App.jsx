@@ -73,7 +73,7 @@ export default function App() {
             <Hero profile={portfolioData.profile} />
             <Manifesto manifesto={portfolioData.profile.manifesto} />
             <About profile={portfolioData.profile} />
-            <Projects projects={portfolioData.projects} />
+            <Projects projects={portfolioData.projects} filters={portfolioData.projectFilters} />
             <Services services={portfolioData.services} />
             <TechStack skills={portfolioData.skills} />
             <Experience experience={portfolioData.experience} />

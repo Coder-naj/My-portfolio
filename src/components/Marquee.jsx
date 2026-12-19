@@ -3,8 +3,8 @@ export const Marquee = () => {
     <section className="marquees" aria-hidden="true">
       <div className="marquee">
         <div className="marquee__track">
-          <span className="marquee__text">ARCHITECTURE • CLOUD • FULL-STACK • DESIGN • AUTOMATION • </span>
-          <span className="marquee__text">ARCHITECTURE • CLOUD • FULL-STACK • DESIGN • AUTOMATION • </span>
+          <span className="marquee__text">BRAND • LOGO ANIMATION • MOTION • 3D • WEB APPS • BANGLA + ENGLISH • </span>
+          <span className="marquee__text">BRAND • LOGO ANIMATION • MOTION • 3D • WEB APPS • BANGLA + ENGLISH • </span>
         </div>
       </div>
     </section>
